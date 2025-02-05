@@ -1,101 +1,258 @@
+import {
+  ArrowRight,
+  BarChart3,
+  Bell,
+  Globe,
+  Lock,
+  MessageSquare,
+  PieChart,
+  Shield,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import type React from "react";
+import Link from "next/link";
 import Image from "next/image";
+import image from "@/public/image.jpg";
 
-export default function Home() {
+export default function MiloBankingStyle() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gradient-to-b from-white -300 -400 -50 to-white-200">
+      {/* Navigation */}
+      <nav className="bg-white-300 shadow-sm">
+        <div className="container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
+          <div className="text-2xl font-bold text-orange-500 -700 ">Milo</div>
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
+            <Button variant="ghost" className="text-sm">
+              Features
+            </Button>
+            <Button variant="ghost" className="text-sm">
+              Pricing
+            </Button>
+            <Button variant="ghost" className="text-sm">
+              About
+            </Button>
+            <Link
+              href="/login"
+              className="text-sm border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-lg px-3 py-2"
+            >
+              Log In
+            </Link>
+            <Button className="text-sm">Sign Up</Button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      </nav>
+
+      {/* Hero Section */}
+      <section className="container mx-auto px-4 py-12 sm:py-20">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900">
+              Secure Financial Management for Your Business
+            </h1>
+            <p className="text-lg sm:text-xl text-gray-600">
+              milo provides bank-grade security with intuitive tools to help
+              your business thrive financially.
+            </p>
+            <Button
+              size="lg"
+              className="bg-orange-400 -700 hover:bg-black -300 -800 text-white"
+            >
+              Start Your Free Trial <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </div>
+          <div className="relative">
+            <div className="aspect-square rounded-2xl bg-white shadow-xl p-6">
+              <Image
+                src={image}
+                width={1200}
+                height={1200}
+                alt="milo Dashboard Preview"
+                className="w-full h-full object-cover rounded-xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Indicators */}
+      <section className="bg-gray-100 py-8 sm:py-12">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-8">
+            <div className="flex items-center">
+              <Shield className="h-6 w-6 text-orange-500 700 mr-2" />
+              <span className="text-sm font-medium">Bank-Grade Security</span>
+            </div>
+            <div className="flex items-center">
+              <Lock className="h-6 w-6 text-orange-500 -700 mr-2" />
+              <span className="text-sm font-medium">End-to-End Encryption</span>
+            </div>
+            <div className="flex items-center">
+              <Globe className="h-6 w-6 text-orange-500 -700 mr-2" />
+              <span className="text-sm font-medium">24/7 Global Support</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Grid */}
+      <section className="container mx-auto px-4 py-12 sm:py-20">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-12">
+          Comprehensive Financial Tools
+        </h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <FeatureCard
+            icon={<PieChart className="h-8 w-8 text-orange-500 -700" />}
+            title="Advanced Analytics"
+            description="Gain deep insights into your financial performance"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+          <FeatureCard
+            icon={<BarChart3 className="h-8 w-8 text-orange-500 -700" />}
+            title="Cash Flow Management"
+            description="Visualize and optimize your business cash flow"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+          <FeatureCard
+            icon={<Bell className="h-8 w-8 text-orange-500 -700" />}
+            title="Smart Alerts"
+            description="Receive timely notifications on important financial events"
           />
-          Go to nextjs.org →
-        </a>
+          <FeatureCard
+            icon={<Lock className="h-8 w-8 text-orange-500 -700" />}
+            title="Secure Transactions"
+            description="Conduct business with peace of mind"
+          />
+          <FeatureCard
+            icon={<MessageSquare className="h-8 w-8 text-orange-500 -700" />}
+            title="Expert Support"
+            description="Access financial advisors when you need them"
+          />
+          <FeatureCard
+            icon={<Shield className="h-8 w-8 text-orange-500 -700" />}
+            title="Compliance Tools"
+            description="Stay compliant with automated checks and balances"
+          />
+        </div>
+      </section>
+
+      {/* Dashboard Preview */}
+      <section className="container mx-auto px-4 py-12 sm:py-20 text-center">
+        <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">
+          Your Financial Command Center
+        </h2>
+        <p className="text-lg sm:text-xl text-gray-600 mb-8 sm:mb-12 max-w-2xl mx-auto">
+          Get a clear view of your business finances with our intuitive
+          dashboard.
+        </p>
+        <div className="rounded-2xl bg-white shadow-2xl p-4 sm:p-6 max-w-5xl mx-auto">
+          <img
+            src="/placeholder.svg?height=600&width=1200"
+            alt="milo Dashboard Interface"
+            className="w-full rounded-xl"
+          />
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-orange-400 -700 text-white py-12 sm:py-20">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-8 sm:mb-12">
+            Trusted by Businesses Worldwide
+          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {[1, 2, 3].map((i) => (
+              <Card key={i} className="bg-orange-300-800 text-white">
+                <CardContent className="pt-6">
+                  <p className="mb-4">
+                    "milo has transformed how we manage our finances. It's like
+                    having a CFO in your pocket."
+                  </p>
+                  <p className="font-semibold">- CEO, Tech Startup</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="container mx-auto px-4 py-12 sm:py-20">
+        <div className="bg-gray-100 rounded-3xl p-8 sm:p-12 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">
+            Ready to Optimize Your Business Finances?
+          </h2>
+          <p className="text-lg sm:text-xl mb-6 sm:mb-8 max-w-2xl mx-auto">
+            Join thousands of businesses that trust milo for secure, intelligent
+            financial management.
+          </p>
+          <Button
+            size="lg"
+            className="bg-orange-500 -700 hover:bg-black -800 text-white"
+          >
+            Start Your 30-Day Free Trial <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div>
+              <h1 className="text-lg font-semibold mb-4">Milo</h1>
+              <p className="text-sm text-gray-400">
+                Secure, intelligent financial management for your business.
+              </p>
+            </div>
+            <div>
+              <h1 className="text-lg font-semibold mb-4">Product</h1>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li>Features</li>
+                <li>Pricing</li>
+                <li>Security</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Company</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li>About Us</li>
+                <li>Careers</li>
+                <li>Contact</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Legal</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li>Privacy Policy</li>
+                <li>Terms of Service</li>
+                <li>Cookie Policy</li>
+              </ul>
+            </div>
+          </div>
+          <div className="mt-8 pt-8 border-t border-gray-800 text-center text-sm text-gray-400">
+            © 2025 milo Financial Technologies, Inc. All rights reserved.
+          </div>
+        </div>
       </footer>
     </div>
+  );
+}
+
+function FeatureCard({
+  icon,
+  title,
+  description,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}) {
+  return (
+    <Card className="border-2">
+      <CardContent className="pt-6">
+        <div className="mb-4">{icon}</div>
+        <h3 className="text-xl font-semibold mb-2">{title}</h3>
+        <p className="text-gray-600">{description}</p>
+      </CardContent>
+    </Card>
   );
 }
