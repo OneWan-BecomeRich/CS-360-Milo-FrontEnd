@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useState } from "react"
 import api from "../utils/axiosInstance"
+import { useRouter } from "next/navigation"
 
 interface User {
     name: string,
@@ -11,8 +12,19 @@ interface User {
 export default function GetInfo() {
     const [userList, setUserList] = useState<User[]>([])
     const [loading, setLoading] = useState(true)
+    const router = useRouter()
 
     useEffect(() => {
+        const authenticate = async () => {
+            try {
+                await api.get("/auth/protected")
+
+            } catch (error) {
+                alert("Sorry you do not have accesss to this page")
+                router.push("/auth")
+            }
+
+        }
         const getInfoHelper = async () => {
             try {
                 const response = await api.get<User[]>("/users")
@@ -23,6 +35,7 @@ export default function GetInfo() {
                 alert("Something failed while fetchg the data")
             }
         }
+        authenticate()
         getInfoHelper()
     }
         , [])
@@ -31,11 +44,11 @@ export default function GetInfo() {
 
 
     return <div>
-        <h1>
-            Users List:
-        </h1>
+        <h1>Users List:</h1>
         {
-            loading ? loading : (<table>
+            loading ? <p>Loading...</p> : (
+            <table>
+        
                 <thead>
                     <tr>
                         <th style={{ padding: "10px 20px" }}>Name</th>
