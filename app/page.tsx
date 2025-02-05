@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowRight,
   BarChart3,
@@ -14,10 +16,17 @@ import type React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import image from "@/public/image.jpg";
+import { DarkModeToggle } from "@/components/ui/Darkmode/DarkModeToggle";
+import { useEffect } from "react";
 
 export default function MiloBankingStyle() {
+  useEffect(() => {
+    const isDarkMode = localStorage.getItem("darkMode") === "true";
+    document.documentElement.classList.toggle("dark", isDarkMode);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white -300 -400 -50 to-white-200">
+    <div className="min-h-screen bg-gradient-to-b from-white -300 -400 -50 to-white-200 dark:from-gray-900">
       {/* Navigation */}
       <nav className="bg-white-300 shadow-sm">
         <div className="container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
@@ -32,6 +41,7 @@ export default function MiloBankingStyle() {
             <Button variant="ghost" className="text-sm">
               About
             </Button>
+            <DarkModeToggle />
             <Link
               href="/login"
               className="text-sm border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-lg px-3 py-2"
@@ -47,7 +57,7 @@ export default function MiloBankingStyle() {
       <section className="container mx-auto px-4 py-12 sm:py-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white">
               Secure Financial Management for Your Business
             </h1>
             <p className="text-lg sm:text-xl text-gray-600">
@@ -194,18 +204,18 @@ export default function MiloBankingStyle() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
+      <footer className="bg-orange-400 -900 text-white py-12">
         <div className="container mx-auto px-4">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div>
               <h1 className="text-lg font-semibold mb-4">Milo</h1>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-white -400">
                 Secure, intelligent financial management for your business.
               </p>
             </div>
             <div>
               <h1 className="text-lg font-semibold mb-4">Product</h1>
-              <ul className="space-y-2 text-sm text-gray-400">
+              <ul className="space-y-2 text-sm text-white -400">
                 <li>Features</li>
                 <li>Pricing</li>
                 <li>Security</li>
@@ -213,7 +223,7 @@ export default function MiloBankingStyle() {
             </div>
             <div>
               <h4 className="text-lg font-semibold mb-4">Company</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
+              <ul className="space-y-2 text-sm text-white -400">
                 <li>About Us</li>
                 <li>Careers</li>
                 <li>Contact</li>
@@ -221,14 +231,14 @@ export default function MiloBankingStyle() {
             </div>
             <div>
               <h4 className="text-lg font-semibold mb-4">Legal</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
+              <ul className="space-y-2 text-sm text-white -400">
                 <li>Privacy Policy</li>
                 <li>Terms of Service</li>
                 <li>Cookie Policy</li>
               </ul>
             </div>
           </div>
-          <div className="mt-8 pt-8 border-t border-gray-800 text-center text-sm text-gray-400">
+          <div className="mt-8 pt-8 border-t border-gray-800 text-center text-sm text-white -400">
             © 2025 milo Financial Technologies, Inc. All rights reserved.
           </div>
         </div>
