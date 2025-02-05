@@ -7,15 +7,12 @@ import { useRouter } from "next/navigation"
 export default function ProtectedPage(){
     const router = useRouter()
     const [message,setMessage]=useState("")
-    console.log("Checking cookies before making request:", document.cookie);
 
     useEffect(()=>{
 
         const fetchInfoProtectedPage = async ()=>{
             try{
-                const response = await api.get("/auth/protected",{
-                    withCredentials:true
-                })
+                const response = await api.get("/auth/protected")
                 setMessage(response.data.message)
 
             }catch(error){

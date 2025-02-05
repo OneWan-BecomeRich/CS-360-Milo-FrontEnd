@@ -13,7 +13,6 @@ export default function LoginPage(){
 
         try{
             // await api.post("auth/login",{email,password}) //this is if the request were a json file
-
             //request as a form:
 
             const formData= new URLSearchParams()
@@ -23,22 +22,16 @@ export default function LoginPage(){
             const response= await api.post("/auth/login",formData,{
                 headers:{
                     "Content-type":"application/x-www-form-urlencoded",
-                },
-                withCredentials:true
+                }
             })
-
-            setTimeout(()=>{
-                console.log("Checking cookies before loggin in 10s... ",document.cookie)
-            },10000)
 
             if (response.status==200){
                 alert("Login successful")
-                console.log("Correct credentials\nThese are the cookies: ",document.cookie)
                 router.push("/protected")
             }
 
         }catch(error){
-            console.log("Something failed with the authentification buddy")
+            console.log("Something failed with the authentification buddy!!")
             alert("Invalid Username or Password")
         }
     }
