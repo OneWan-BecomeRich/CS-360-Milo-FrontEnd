@@ -1,15 +1,38 @@
-import { RegisterForm } from "./form";
-import Link from 'next/link';
+import { RegisterForm } from "../register/form";
 
-export default function registerPage() {
-    return (
-        <div className="h-screen w-screen flex justify-center items-center bg-amber-100">
-            <div className="shadow-xl px-8 pb-8 pt-12 bg-white rounded-xl space-y-12">
-                <h1 className="font-semibold text-2xl py-2">Create your Account</h1>
-                <RegisterForm />
-                <p>Have an account? <Link className='text-amber-500 hover:underline' href="/login">Sign in</Link>{' '}</p>
-            </div>
-        </div>
-    )
+const LoginPage = () => {
+  return (
+    <div className="flex items-center justify-center h-screen bg-[#F2F2F2]">
+      <div className="bg-white p-8 rounded-lg shadow-lg w-96">
+        <h1 className="text-4xl font-bold text-[#F2B705] text-center mb-4">Milo</h1>
+        <p className="text-center text-gray-700 mb-6">Sign in to continue</p>
+        <form className="space-y-4">
+          <div>
+            <label className="block text-gray-700">Email</label>
+            <input
+              type="email"
+              placeholder="joedoe@example.com"
+              className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F2C641]"
+            />
+          </div>
+          <div>
+            <label className="block text-gray-700">Password</label>
+            <input
+              type="password"
+              placeholder="********"
+              className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F2C641]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full bg-black text-[#F2B705] py-2 rounded-lg font-semibold hover:bg-gray-900"
+          >
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
 
-}
+export default LoginPage;
