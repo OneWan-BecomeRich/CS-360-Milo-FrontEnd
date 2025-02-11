@@ -31,7 +31,11 @@ export default function MiloBankingStyle() {
       <nav className="bg-white-300 shadow-sm">
         <div className="container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
           <div className="text-2xl font-bold text-orange-500 -700 ">Milo</div>
+
           <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
+            <Button variant="ghost" className="text-sm">
+              <Link href="/" className="text-sm hover:underline">Home</Link>
+            </Button>
             <Button variant="ghost" className="text-sm">
               Features
             </Button>
@@ -39,7 +43,10 @@ export default function MiloBankingStyle() {
               Pricing
             </Button>
             <Button variant="ghost" className="text-sm">
-              About
+              <Link href="/about" className="text-sm hover:underline">
+                About
+              </Link>
+
             </Button>
             <DarkModeToggle />
             <Link
@@ -48,13 +55,7 @@ export default function MiloBankingStyle() {
             >
               Log In
             </Link>
-
-            <Link
-              href="/register"
-              className="text-sm border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-lg px-3 py-2"
-            >
-              Sign Up
-            </Link>
+            <Button className="text-sm">Sign Up</Button>
           </div>
         </div>
       </nav>
