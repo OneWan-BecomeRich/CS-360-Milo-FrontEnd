@@ -31,7 +31,7 @@ export default function LoginPage(){
             }
 
         }catch(error){
-            console.log("Something failed with the authentification buddy!!")
+            console.log("Something failed with the authentification buddy!!",error)
             alert("Invalid Username or Password")
         }
     }
