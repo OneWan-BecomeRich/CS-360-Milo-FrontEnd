@@ -1,10 +1,50 @@
 "use client";
+import { FormEvent, useState } from "react";
+import api from "../utils/axiosInstance"
+import { useRouter } from "next/navigation";
+
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export default function LoginForm() {
+
+  const [password,setPassword]=useState("")
+    const [email,setEmail]=useState("")
+    
+    
+    const router = useRouter()
+
+    const handleLogin= async (e: FormEvent<HTMLFormElement>)=>{
+      e.preventDefault()
+
+        try{
+            // await api.post("auth/login",{email,password}) //this is if the request were a json file
+            //request as a form:
+
+            const formData= new URLSearchParams()
+            formData.append("email",email)
+            formData.append("password",password)
+
+            const response= await api.post("/auth/login",formData,{
+                headers:{
+                    "Content-type":"application/x-www-form-urlencoded",
+                }
+            })
+
+            if (response.status==200){
+                alert("Login successful")
+                router.push("/protected")
+            }
+
+        }catch(error){
+            console.log("Something failed with the authentification buddy!!",error)
+            alert("Invalid Username or Password")
+        }
+    }
+
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-white p-4">
       <div className="w-full max-w-sm space-y-8">
@@ -21,7 +61,7 @@ export default function LoginForm() {
             Please log in with your Milo account
           </p>
         </div>
-        <form className="space-y-6">
+        <form className="space-y-6" onSubmit={handleLogin}>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input
@@ -30,6 +70,7 @@ export default function LoginForm() {
               type="email"
               required
               className="bg-gray-100"
+              onChange={(e)=>setEmail(e.target.value)}
             />
           </div>
           <div className="space-y-2">
@@ -40,13 +81,18 @@ export default function LoginForm() {
               type="password"
               required
               className="bg-gray-100"
+              onChange={(e)=>setPassword(e.target.value)}
             />
           </div>
           <Button
             className="w-full bg-[#F4C430] hover:bg-[#E4B420]"
             type="submit"
           >
+        
             Log in
+            
+
+      
           </Button>
         </form>
       </div>
