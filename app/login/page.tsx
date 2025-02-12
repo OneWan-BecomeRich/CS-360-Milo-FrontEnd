@@ -88,11 +88,7 @@ export default function LoginForm() {
             className="w-full bg-[#F4C430] hover:bg-[#E4B420]"
             type="submit"
           >
-        
-            Log in
-            
-
-      
+            Log in     
           </Button>
         </form>
       </div>
