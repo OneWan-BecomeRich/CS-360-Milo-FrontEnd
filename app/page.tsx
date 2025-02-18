@@ -34,7 +34,9 @@ export default function MiloBankingStyle() {
 
           <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
             <Button variant="ghost" className="text-sm">
-              <Link href="/" className="text-sm hover:underline">Home</Link>
+              <Link href="/" className="text-sm hover:underline">
+                Home
+              </Link>
             </Button>
             <Button variant="ghost" className="text-sm">
               Features
@@ -46,7 +48,6 @@ export default function MiloBankingStyle() {
               <Link href="/about" className="text-sm hover:underline">
                 About
               </Link>
-
             </Button>
             <DarkModeToggle />
             <Link
@@ -55,7 +56,12 @@ export default function MiloBankingStyle() {
             >
               Log In
             </Link>
-            <Button className="text-sm">Sign Up</Button>
+            <Link
+              href="/register"
+              className="text-sm border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-lg px-3 py-2"
+            >
+              Sign Up
+            </Link>
           </div>
         </div>
       </nav>
