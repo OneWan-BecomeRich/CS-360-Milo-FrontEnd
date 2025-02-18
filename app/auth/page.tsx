@@ -27,7 +27,7 @@ export default function LoginPage(){
 
             if (response.status==200){
                 alert("Login successful")
-                router.push("/protected")
+                router.push("/dashboard")
             }
 
         }catch(error){
