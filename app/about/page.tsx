@@ -29,7 +29,10 @@ export default function AboutPage() {
                         <Link href="/login" className="text-sm border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-lg px-3 py-2">
                             Log In
                         </Link>
-                        <Button className="text-sm">Sign Up</Button>
+                        
+                        <Link href="/register" className="text-sm border border-input bg-[#F4C430] shadow-sm hover:bg-accent hover:text-accent-foreground rounded-lg px-3 py-2">
+                            Sign up
+                        </Link>
                     </div>
                 </div>
             </nav>

@@ -3,9 +3,9 @@ import { Home, CreditCard, BarChart, Users, Settings } from "lucide-react";
 
 const navigationItems = [
   { name: "Home", icon: <Home />, href: "/" },
-  { name: "Sales", icon: <CreditCard />, href: "/sales" },
-  { name: "Reports", icon: <BarChart />, href: "/reports" },
-  { name: "Customers", icon: <Users />, href: "/customers" },
+  { name: "Sales", icon: <CreditCard />, href: "/Sales" },
+  { name: "Reports", icon: <BarChart />, href: "/Reports" },
+  { name: "Customers", icon: <Users />, href: "/Customers" },
   { name: "Settings", icon: <Settings />, href: "/settings" },
 ];
 
