@@ -12,7 +12,7 @@ export default function signuppage() {
         <p>
           Have an account?{" "}
           <Link className="text-amber-500 hover:underline" href="/login">
-            Register
+            Login
           </Link>{" "}
         </p>
       </div>

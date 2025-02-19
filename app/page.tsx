@@ -56,7 +56,12 @@ export default function MiloBankingStyle() {
             >
               Log In
             </Link>
-            <Button className="text-sm">Sign Up</Button>
+            <Link
+              href="/register"
+              className="text-sm border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-lg px-3 py-2"
+            >
+              Sign Up
+            </Link>
           </div>
         </div>
       </nav>
