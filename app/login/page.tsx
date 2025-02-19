@@ -2,7 +2,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import api from "../utils/axiosInstance"
 import { useRouter } from "next/navigation";
-
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -105,6 +105,9 @@ export default function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
+            <Link className="text-amber-500 hover:underline" href="/ResetPassword">
+            Forgot your password?
+          </Link>
             <Button
               className="w-full bg-[#F4C430] hover:bg-[#E4B420]"
               type="submit"
