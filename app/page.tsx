@@ -73,7 +73,7 @@ export default function MiloBankingStyle() {
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white">
               Secure Financial Management for Your Business
             </h1>
-            <p className="text-lg sm:text-xl text-gray-600">
+            <p className="text-lg sm:text-xl text-gray-600 ">
               milo provides bank-grade security with intuitive tools to help
               your business thrive financially.
             </p>
@@ -99,7 +99,7 @@ export default function MiloBankingStyle() {
       </section>
 
       {/* Trust Indicators */}
-      <section className="bg-gray-100 py-8 sm:py-12">
+      <section className="bg-white dark:bg-gray-900 py-8 sm:py-12">
         <div className="container mx-auto px-4">
           <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-8">
             <div className="flex items-center">
@@ -186,8 +186,8 @@ export default function MiloBankingStyle() {
               <Card key={i} className="bg-orange-300-800 text-white">
                 <CardContent className="pt-6">
                   <p className="mb-4">
-                    "milo has transformed how we manage our finances. It's like
-                    having a CFO in your pocket."
+                    &quot;milo has transformed how we manage our finances.
+                    It&apos;s like having a CFO in your pocket.&quot;
                   </p>
                   <p className="font-semibold">- CEO, Tech Startup</p>
                 </CardContent>
